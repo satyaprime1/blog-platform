@@ -103,3 +103,16 @@ blog-platform/
 │   └── blog.db
 │
 └── README.md
+
+
+
+## Ownership and authorization checks
+
+The application describes post and comment ownership as part of its feature set. When changing routes, preserve these authorization boundaries:
+
+- A signed-in user should only edit or delete their own posts.
+- A user should only delete comments they are permitted to manage.
+- API endpoints that create or modify content should apply the same ownership checks as the browser interface.
+- Requests for missing records should return an appropriate not-found response rather than exposing another user's content.
+
+A useful regression pass is to test each edit and delete action with both the content owner and a different signed-in account.
